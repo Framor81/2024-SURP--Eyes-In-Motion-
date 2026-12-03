@@ -18,8 +18,8 @@ Started as my 2024 Pomona SURP project. Presented at Tapia 2025, where it won **
 |---|---|
 | `EyesInMotion/gaze.py`, `gazeIris.py` | Gaze direction and blink detection |
 | `EyesInMotion/demo.py` | Gaze controls the mouse cursor, a quick way to try it without the robot |
-| `EyesInMotion/nanoServer.py`, `rpcServer.py` | Run on the Jetson Nano |
-| `EyesInMotion/nanoClient.py`, `rpcClient.py` | Run on the laptop and talk to the robot |
+| `EyesInMotion/nanoServer.py`, `nanoClient.py` | Stream the Jetson Nano's camera to the laptop over RPC |
+| `EyesInMotion/rpcServer.py`, `rpcClient.py` | RPC connection tests between the laptop and the Nano |
 | `EyesInMotion/feature_practice.py/` | Early experiments |
 | `Reports/` | Weekly research reports from summer 2024 |
 
