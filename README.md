@@ -1,11 +1,33 @@
-# 2024-SURP--Eyes-In-Motion-
+# Eyes in Motion
 
-Background:
+Hands-free robot control with a standard webcam. You look left, right, up, or down, and a JetBot robot moves that way.
 
-It is estimated that around 12.1% of Americans have some form of mobility disability. I want 
-to support and push forward research meant to support them and open a new option for them to get the support
-to live their life to the fullest.
+Started as my 2024 Pomona SURP project. Presented at Tapia 2025, where it won **3rd place in the ACM Student Research Competition (Undergraduate)**.
 
-I propose using eye-tracking to help wheelchair like navigation for individuals that may be unable to walk and 
-are also unable to properly use existing wheelchair devices which rely on one's armstrength, arm movement/control,
-and/or support from other peoples.
+<img src="docs/robot.jpg" alt="JetBot robot on an NVIDIA Jetson Nano" width="420"/>
+
+## How it works
+
+1. **Find the eyes.** OpenCV reads the webcam and dlib's 68 facial landmarks locate each eye.
+2. **Read the gaze.** The eye region is masked and segmented to estimate direction (left, right, up, down, center) and detect blinks, which act as a trigger.
+3. **Drive the robot.** Commands go over the network (RPC over TCP) to a JetBot running on an NVIDIA Jetson Nano.
+
+## What's in this repo
+
+| Path | What it is |
+|---|---|
+| `EyesInMotion/gaze.py`, `gazeIris.py` | Gaze direction and blink detection |
+| `EyesInMotion/demo.py` | Gaze controls the mouse cursor, a quick way to try it without the robot |
+| `EyesInMotion/nanoServer.py`, `rpcServer.py` | Run on the Jetson Nano |
+| `EyesInMotion/nanoClient.py`, `rpcClient.py` | Run on the laptop and talk to the robot |
+| `EyesInMotion/feature_practice.py/` | Early experiments |
+| `Reports/` | Weekly research reports from summer 2024 |
+
+## Results and limits
+
+Gaze detection ran in real time and the laptop talked to the JetBot live. Motor wiring issues limited full movement in the first version. In user testing, eye fatigue was the main complaint, which shaped the next version.
+
+## Links
+
+- [Tapia 2025 poster (PDF)](https://franciscomoralespuente.com/publications/EyesInMotionPoster.pdf)
+- [Follow-up: CS senior project paper](https://franciscomoralespuente.com/publications/EyesInContinuedMotion_CSSeniorThesis.pdf), which rebuilt the tracker with MediaPipe and a custom CNN
